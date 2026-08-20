@@ -1,0 +1,6 @@
+certificate_arn     = "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000"
+passcode_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:example-passcode-000000"
+budget_alert_email  = "alerts@example.com"
+
+# Leave false for the first deployment. Set true after reviewing AWS WAF Count-mode logs.
+waf_rate_limit_enforced = false

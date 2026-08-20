@@ -1,0 +1,47 @@
+# Terraform working data and local configuration
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform/backend.hcl
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+
+# Generated Lambda archives
+terraform/build/
+terraform/*.zip
+terraform/lambda_packages/**/*.zip
+
+# Local runtime files
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+
+# Additional Terraform local files
+*.tfvars
+*.tfvars.json
+*.tfplan*
+*.plan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tooling
+.pytest_cache/
+.coverage

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Analyse images, public figures, documents, receipts and invoices with a private AWS AI workflow.">
+    <meta name="theme-color" content="#081c2c">
+    <title>TechDerby AI Lab</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css?v=__STYLES_VERSION__">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="/" aria-label="TechDerby AI Lab home">
+                <img class="brand-logo" src="techderby.png?v=__LOGO_VERSION__" alt="" width="42" height="40" aria-hidden="true">
+                <span>TechDerby <strong>AI Lab</strong></span>
+            </a>
+            <div class="nav-actions">
+                <span class="service-status" id="service-status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="service-status-text">Checking connection</span>
+                </span>
+                <button class="nav-button" id="end-session" type="button" hidden>End session</button>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Practical AI, made visible</p>
+                <h1>Turn a file into useful answers.</h1>
+                <p>
+                    Choose a task, upload one file and watch a secure AWS workflow
+                    recognise, read and explain what it finds.
+                </p>
+            </div>
+            <dl class="hero-facts" aria-label="Upload limits and retention">
+                <div><dt>Maximum file</dt><dd>10 MB</dd></div>
+                <div><dt>PDF limit</dt><dd>20 pages</dd></div>
+                <div><dt>Automatic deletion</dt><dd>Scheduled after 24 hours</dd></div>
+            </dl>
+        </div>
+    </header>
+
+    <div class="network-notice" id="network-notice" role="status" hidden>
+        You appear to be offline. Your current analysis will resume when the connection returns.
+    </div>
+
+    <main class="main" id="main-content">
+        <section class="panel access-panel" id="access-panel" aria-labelledby="access-title">
+            <div>
+                <p class="eyebrow">Event access</p>
+                <h2 id="access-title">Enter the temporary passcode</h2>
+                <p>
+                    The shared event passcode protects paid AI services from automated use.
+                    It is kept only in this browser tab and is not an account or a personal password.
+                </p>
+            </div>
+            <form class="access-form" id="access-form">
+                <label for="passcode">Event passcode</label>
+                <div class="password-control">
+                    <input id="passcode" name="passcode" type="password"
+                           autocomplete="current-password" spellcheck="false" required>
+                    <button class="reveal-button" id="reveal-passcode" type="button"
+                            aria-pressed="false">Show</button>
+                </div>
+                <button class="primary-button" type="submit">Enter AI Lab</button>
+                <p class="status-message" id="access-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="lab" id="lab" hidden aria-labelledby="lab-title">
+            <div class="section-heading">
+                <p class="eyebrow">Step 1 of 2</p>
+                <h2 id="lab-title">What would you like to analyse?</h2>
+                <p>Select the task that best matches your file.</p>
+            </div>
+
+            <div class="mode-grid" aria-label="Analysis type">
+                <button class="mode-card selected" type="button" aria-pressed="true" data-mode="image">
+                    <span class="mode-icon" aria-hidden="true">IMG</span>
+                    <span class="mode-copy">
+                        <strong>Understand an image</strong>
+                        <span>Objects, scenes and activities</span>
+                    </span>
+                </button>
+                <button class="mode-card" type="button" aria-pressed="false" data-mode="celebrity">
+                    <span class="mode-icon" aria-hidden="true">FACE</span>
+                    <span class="mode-copy">
+                        <strong>Recognise a public figure</strong>
+                        <span>Possible celebrity matches with context</span>
+                    </span>
+                </button>
+                <button class="mode-card" type="button" aria-pressed="false" data-mode="document">
+                    <span class="mode-icon" aria-hidden="true">PDF</span>
+                    <span class="mode-copy">
+                        <strong>Summarise a document</strong>
+                        <span>Text extraction and a concise summary</span>
+                    </span>
+                </button>
+                <button class="mode-card" type="button" aria-pressed="false" data-mode="receipt">
+                    <span class="mode-icon" aria-hidden="true">RCPT</span>
+                    <span class="mode-copy">
+                        <strong>Read a receipt or invoice</strong>
+                        <span>Supplier, date, totals and line items</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="mode-explainer" id="mode-explainer" aria-live="polite"></div>
+
+            <section class="panel upload-panel" aria-labelledby="upload-title">
+                <div class="section-heading upload-heading">
+                    <div>
+                        <p class="eyebrow">Step 2 of 2</p>
+                        <h2 id="upload-title">Add your file</h2>
+                    </div>
+                    <span class="limit-chip" id="file-limit">JPG or PNG · 10 MB</span>
+                </div>
+
+                <button class="drop-zone" id="drop-zone" type="button">
+                    <span class="upload-glyph" aria-hidden="true">+</span>
+                    <span>
+                        <strong id="drop-title">Drop a JPG or PNG image here</strong>
+                        <small>or choose a file from your device</small>
+                    </span>
+                </button>
+                <input class="sr-only" id="file-input" type="file" accept="image/jpeg,image/png">
+
+                <div class="file-preview" id="file-preview" hidden>
+                    <div class="file-visual" id="file-visual"></div>
+                    <div class="file-details">
+                        <strong id="file-name"></strong>
+                        <span id="file-size"></span>
+                    </div>
+                    <button class="text-button" id="remove-file" type="button">Choose another</button>
+                </div>
+
+                <label class="consent-row">
+                    <input id="consent" type="checkbox">
+                    <span>
+                        I have permission to upload this file. It contains no confidential
+                        information or full payment-card numbers, and I understand it will be
+                        scheduled for automatic deletion after 24 hours.
+                    </span>
+                </label>
+
+                <div class="upload-actions">
+                    <button class="primary-button" id="analyse" type="button" disabled>
+                        Analyse with AWS AI
+                    </button>
+                    <p>Processing starts only after you select Analyse.</p>
+                </div>
+                <p class="status-message" id="upload-status" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="panel progress-panel" id="progress-panel" hidden
+                     aria-labelledby="progress-title" tabindex="-1">
+                <div class="progress-heading">
+                    <div>
+                        <p class="eyebrow">Analysis in progress</p>
+                        <h2 id="progress-title">Preparing secure upload</h2>
+                        <p id="progress-detail" class="muted"></p>
+                    </div>
+                    <span class="job-reference" id="job-reference" hidden></span>
+                </div>
+
+                <div class="upload-meter" id="upload-meter" hidden>
+                    <div><span>Secure upload</span><span id="upload-percent">0%</span></div>
+                    <progress id="upload-progress" max="100" value="0">0%</progress>
+                </div>
+
+                <ol class="pipeline" aria-label="Analysis stages">
+                    <li class="pipeline-step" data-stage="uploading"><span>Upload</span></li>
+                    <li class="pipeline-step" data-stage="queued"><span>Queue</span></li>
+                    <li class="pipeline-step" data-stage="processing"><span>Analyse</span></li>
+                    <li class="pipeline-step" data-stage="summarising"><span>Explain</span></li>
+                    <li class="pipeline-step" data-stage="complete"><span>Result</span></li>
+                </ol>
+
+                <div class="progress-actions">
+                    <button class="secondary-button" id="cancel-analysis" type="button">Cancel and delete</button>
+                    <button class="primary-button" id="retry-analysis" type="button" hidden>Try again</button>
+                </div>
+            </section>
+
+            <section class="panel result-panel" id="result-panel" hidden
+                     aria-labelledby="result-title" tabindex="-1">
+                <div class="result-heading">
+                    <div>
+                        <p class="eyebrow">Your result</p>
+                        <h2 id="result-title">Analysis complete</h2>
+                    </div>
+                    <span class="result-time" id="result-time"></span>
+                </div>
+                <div class="result-meta" id="result-meta"></div>
+                <div class="result-body" id="result-body" aria-live="polite"></div>
+                <p class="result-disclaimer" id="result-disclaimer"></p>
+                <div class="result-actions">
+                    <div class="result-action-group">
+                        <button class="secondary-button" id="new-analysis" type="button">Analyse another</button>
+                        <button class="secondary-button" id="copy-result" type="button">Copy result</button>
+                        <button class="secondary-button" id="download-result" type="button">Download JSON</button>
+                        <a class="secondary-button source-link" id="source-link"
+                           href="#" target="_blank" rel="noopener noreferrer" hidden>View uploaded file</a>
+                    </div>
+                    <button class="danger-button" id="delete-result" type="button">Delete file and result</button>
+                </div>
+                <p class="status-message" id="result-status" role="status" aria-live="polite"></p>
+            </section>
+        </section>
+    </main>
+
+    <aside class="privacy" aria-labelledby="privacy-title">
+        <div class="privacy-inner">
+            <div>
+                <p class="eyebrow">Designed for responsible use</p>
+                <h2 id="privacy-title">Private by default, clear about limits.</h2>
+            </div>
+            <div class="privacy-grid">
+                <article>
+                    <h3>Short-lived storage</h3>
+                    <p>Uploads and result records are private and scheduled for deletion after 24 hours. AWS lifecycle deletion can complete later; you can delete them immediately.</p>
+                </article>
+                <article>
+                    <h3>Human judgement still matters</h3>
+                    <p>AI output may be incomplete or wrong. Review important details against the original file.</p>
+                </article>
+                <article>
+                    <h3>Public-figure context</h3>
+                    <p>For celebrity results, only the recognised name is sent to Wikipedia for an introductory summary. The image is not sent.</p>
+                </article>
+            </div>
+        </div>
+    </aside>
+
+    <footer class="site-footer">
+        <p>TechDerby AI Lab · Amazon S3 · AWS Lambda · Rekognition · Textract · Bedrock</p>
+        <p>Public-figure summaries are provided by Wikipedia under CC BY-SA.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js?v=__APP_VERSION__"></script>
+</body>
+</html>

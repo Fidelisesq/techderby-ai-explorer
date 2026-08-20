@@ -1,0 +1,7 @@
+window.TECHDERBY_CONFIG = Object.freeze({
+    API_BASE: "/api",
+    MAX_UPLOAD_BYTES: 10 * 1024 * 1024,
+    MAX_DOCUMENT_PAGES: 20,
+    POLL_INTERVAL_MS: 2000,
+    MAX_POLL_ATTEMPTS: 120
+});
